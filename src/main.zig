@@ -53,22 +53,7 @@ noinline fn main() callconv(.c) noreturn {
         while (true) {}
     };
 
-    // gdt init... ok
-    serial.writeChar('g');
-    serial.writeChar('d');
-    serial.writeChar('t');
-    serial.writeChar(' ');
-    serial.writeChar('i');
-    serial.writeChar('n');
-    serial.writeChar('i');
-    serial.writeChar('t');
-    serial.writeChar('.');
-    serial.writeChar('.');
-    serial.writeChar('.');
-    serial.writeChar(' ');
-    serial.writeChar('o');
-    serial.writeChar('k');
-    serial.writeChar('\n');
+    serial.write("gdt init... ok\n");
 
     while (true) {}
 }
