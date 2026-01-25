@@ -27,5 +27,26 @@ pub fn build(b: *std.Build) void {
     });
     kernel.setLinkerScript(b.path("src/link.ld"));
 
+    const copy = b.addInstallArtifact(kernel, .{
+        .dest_dir = .{ .override = .{ .custom = "grub/boot/" } },
+    });
+
+    const config = b.addInstallFileWithDir(
+        b.path("src/grub.cfg"),
+        .{ .custom = "grub/boot/grub/" },
+        "grub.cfg",
+    );
+
+    const iso = b.addSystemCommand(&.{
+        "grub-mkrescue",
+        "-o",
+        "zig-out/os.iso",
+        "zig-out/grub/",
+    });
+    iso.step.dependOn(&config.step);
+    iso.step.dependOn(&copy.step);
+
+    b.getInstallStep().dependOn(&iso.step);
+
     b.installArtifact(kernel);
 }
